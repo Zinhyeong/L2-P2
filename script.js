@@ -15,3 +15,27 @@ const car = {
     }
 };
 car.draw();
+
+const pixels_per_kmh = 1;
+const max_speed = 360;
+const max_reverse = -30;
+const acceleration = 50;
+const reverse_acceleration = 20;
+const braking = 100;
+const engine_breaking = 10;
+
+const max_steer_angle = 45;
+const min_steer_angle = 5;
+const steering_speed = 5;
+const steering_recovery = 10;
+const steering_sensitivity = 1;
+
+const tire_grip = 1;
+const traction = 1;
+const understeer = 1;
+const oversteer = 1;
+const turn_rate = 1;
+
+let speed = 0;
+let steering_angle = 0;
+let acceleration_current = 0;
