@@ -1,7 +1,13 @@
 const box = document.getElementById('box');
 
 const car = {
-    x = innerWidth / 2,
-    y = innerHeight / 2
-
+    x: window.innerWidth / 2,
+    y: window.innerHeight / 2,
+    a: 0,
+    v: 0,
+    rad: 0
 };
+
+const x = car.x - box.offsetWidth / 2;
+const y = car.y - box.offsetHeight / 2;
+box.style.transform = `translate(${x}px, ${y}px)`;
