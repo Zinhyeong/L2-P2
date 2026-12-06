@@ -19,9 +19,8 @@ car.draw();
 const pixels_per_kmh = 1;
 const max_speed = 360;
 const max_reverse = -30;
-const acceleration = 50;
-const reverse_acceleration = 20;
-const braking = 100;
+const acceleration = 250;
+const braking_reverse = 300;
 let engine_breaking = 10;
 
 const max_steer_angle = 45;
@@ -57,10 +56,29 @@ function update(time) {
     lastTime = time;
 
     if (keys['w']) {
+        car.a = acceleration;
+    } else if (keys['s']) {
+        car.a = -braking_reverse;
+    } else {
+        car.a = 0;
+    }
+
+    
+    car.v += car.a * deltaTime;
+
+    car.x += Math.sin(car.rad) * car.v * deltaTime;
+    car.y -= Math.cos(car.rad) * car.v * deltaTime;
+
+    car.draw();
+    
+    if (keys['w']) {
         console.log("keys['w'] pressed");
     }
 
+
+
+    console.log(deltaTime);
+    
     requestAnimationFrame(update);
 }
-
 requestAnimationFrame(update);
