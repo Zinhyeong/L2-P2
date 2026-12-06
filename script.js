@@ -21,7 +21,7 @@ const max_speed = 360;
 const max_reverse = -30;
 const acceleration = 250;
 const braking_reverse = 300;
-let engine_braking = 10;
+let engine_braking = 100;
 
 const steering = 2;
 
@@ -49,9 +49,14 @@ function update(time) {
         car.a = acceleration;
     } else if (keys['s']) {
         car.a = -braking_reverse;
+    } else if (car.v > 0) {
+        car.a = -engine_braking;
+    } else if (car.v < 0) {
+        car.a = +engine_braking;
     } else {
         car.a = 0;
     }
+
 
     if (keys['a'] && car.v > 0) {
         car.rad -= steering * deltaTime;
