@@ -49,3 +49,12 @@ window.addEventListener('keydown', (event) => {
 window.addEventListener('keyup', (event) => {
     keys[event.key.toLowerCase()] = false;
 });
+
+let lastTime = 0;
+
+function update(time) {
+    const deltaTime = (time - lastTime) / 1000;
+    lastTime = time;
+    
+    requestAnimationFrame(update);
+}
