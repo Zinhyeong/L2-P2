@@ -11,7 +11,7 @@ const car = {
         const x = this.x - box.offsetWidth / 2;
         const y = this.y - box.offsetHeight / 2;
 
-        box.style.transform = `translate(${x}px, ${y}px)`;
+        box.style.transform = `translate(${x}px, ${y}px) rotate(${this.rad}rad)`;
     }
 };
 car.draw();
@@ -21,19 +21,9 @@ const max_speed = 360;
 const max_reverse = -30;
 const acceleration = 250;
 const braking_reverse = 300;
-let engine_breaking = 10;
+let engine_braking = 10;
 
-const max_steer_angle = 45;
-const min_steer_angle = 5;
-const steering_speed = 5;
-const steering_recovery = 10;
-const steering_sensitivity = 1;
-
-const tire_grip = 1;
-const traction = 1;
-const understeer = 1;
-const oversteer = 1;
-const turn_rate = 1;
+const steering = 2;
 
 let speed = 0;
 let steering_angle = 0;
@@ -63,18 +53,18 @@ function update(time) {
         car.a = 0;
     }
 
-    
+    if (keys['a'] && car.v > 0) {
+        car.rad -= steering * deltaTime;
+    } else if (keys['d'] && car.v > 0) {
+        car.rad += steering * deltaTime;
+    }
+
     car.v += car.a * deltaTime;
 
     car.x += Math.sin(car.rad) * car.v * deltaTime;
     car.y -= Math.cos(car.rad) * car.v * deltaTime;
 
     car.draw();
-    
-    if (keys['w']) {
-        console.log("keys['w'] pressed");
-    }
-
 
 
     console.log(deltaTime);
