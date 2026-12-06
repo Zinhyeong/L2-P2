@@ -55,6 +55,10 @@ let lastTime = 0;
 function update(time) {
     const deltaTime = (time - lastTime) / 1000;
     lastTime = time;
-    
+
+    if (keys['w']) {
+        console.log("keys['w'] pressed");
+    }
+
     requestAnimationFrame(update);
 }
