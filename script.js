@@ -81,4 +81,5 @@ function update(time) {
     
     requestAnimationFrame(update);
 }
+
 requestAnimationFrame(update);
