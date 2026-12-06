@@ -57,6 +57,10 @@ function update(time) {
         car.rad -= steering * deltaTime;
     } else if (keys['d'] && car.v > 0) {
         car.rad += steering * deltaTime;
+    } else if (keys['a'] && car.v < 0) {
+        car.rad += steering * deltaTime;
+    } else if (keys['d'] && car.v < 0) {
+        car.rad -= steering * deltaTime;
     }
 
     car.v += car.a * deltaTime;
