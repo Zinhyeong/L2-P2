@@ -57,9 +57,22 @@ function update(time) {
     lastTime = time;
 
     if (keys['w']) {
+        car.a = acceleration;
+    } else {
+        car.a = 0;
+    }
+    
+    car.v += car.a * deltaTime;
+    car.x += Math.sin(car.rad) * car.v * deltaTime;
+    car.y -= Math.cos(car.rad) * car.v * deltaTime;
+    car.draw();
+    
+    if (keys['w']) {
         console.log("keys['w'] pressed");
     }
 
+    console.log(deltaTime);
+    
     requestAnimationFrame(update);
 }
 
