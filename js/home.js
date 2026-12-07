@@ -28,6 +28,11 @@ quit.addEventListener('mouseleave', () => {
 });
 
 
+highscore.addEventListener('click', (event) => {
+    event.preventDefault();
+    window.location.href = "/game/highscore.html";
+});
+
 quit.addEventListener('click', (event) => {
     event.preventDefault();
 
