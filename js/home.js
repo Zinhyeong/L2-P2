@@ -26,3 +26,12 @@ quit.addEventListener('mouseenter', () => {
 quit.addEventListener('mouseleave', () => {
     quit.src = "assets/menu_img/quit_button.png";
 });
+
+
+quit.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (confirm("Are you sure you want to quit?")) {
+        window.location.href = "/game/quit.html";
+    }
+});
