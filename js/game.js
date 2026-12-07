@@ -49,22 +49,22 @@ function update(time) {
         car.a = acceleration;
     } else if (keys['s']) {
         car.a = -braking_reverse;
-    } else if (car.v > 0) {
+    } else if (car.v > 1) {
         car.a = -engine_braking;
-    } else if (car.v < 0) {
+    } else if (car.v < -1) {
         car.a = +engine_braking;
     } else {
         car.a = 0;
     }
 
 
-    if (keys['a'] && car.v > 0) {
+    if (keys['a'] && car.v > 1) {
         car.rad -= steering * deltaTime;
-    } else if (keys['d'] && car.v > 0) {
+    } else if (keys['d'] && car.v > 1) {
         car.rad += steering * deltaTime;
-    } else if (keys['a'] && car.v < 0) {
+    } else if (keys['a'] && car.v < -1) {
         car.rad += steering * deltaTime;
-    } else if (keys['d'] && car.v < 0) {
+    } else if (keys['d'] && car.v < -1) {
         car.rad -= steering * deltaTime;
     }
 
@@ -75,8 +75,6 @@ function update(time) {
 
     car.draw();
 
-
-    console.log(deltaTime);
     
     requestAnimationFrame(update);
 }
