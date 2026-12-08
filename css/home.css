@@ -9,7 +9,7 @@
     background-repeat: repeat-y;
     background-size: 100% auto;
     background-position: top center;
-    animation: road-scroll 5s linear infinite;
+    animation: road-scroll 1.5s linear infinite;
 }
 
 .logo {

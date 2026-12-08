@@ -16,7 +16,7 @@ const car = {
 };
 car.draw();
 
-const pixels_per_kmh = 1;
+const pixels_per_kmh = 5;
 const max_speed = 360;
 const max_reverse = -30;
 const acceleration = 250;

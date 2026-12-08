@@ -1,0 +1,10 @@
+body {
+    background-color: black;
+}
+
+.text {
+    display: flex;
+    justify-content: center;
+    color: white;
+
+}
