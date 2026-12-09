@@ -58,7 +58,7 @@ const car = {
     y: window.innerHeight / 2,
     a: 0,
     v: 0,
-    rad: 0,
+    rad: 1.5,
 
     draw: function() {
         const x = this.x - box.offsetWidth / 2;
@@ -73,7 +73,7 @@ const pixels_per_kmh = 5;
 const max_speed = 360;
 const max_reverse = -30;
 const acceleration = 250;
-const braking_reverse = 300;
+const braking_reverse = 500;
 let engine_braking = 100;
 
 const steering = 2.3;
