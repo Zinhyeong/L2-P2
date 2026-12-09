@@ -38,12 +38,12 @@ const car = {
 car.draw();
 
 
-const max_speed = 500;
+const max_speed = 5000;
 const max_reverse = -30;
 const acceleration = 300;
 const braking_reverse = 500;
 let engine_braking = 200;
-const steering = 2.3;
+const steering = 2;
 let speed = 0;
 
 const keys = {};
