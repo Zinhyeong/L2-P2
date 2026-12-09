@@ -18,7 +18,7 @@ document.getElementById('select_car_button').addEventListener('click', () => {
     document.getElementById('game').hidden = false;
 })
 
-const box = document.getElementById('box');
+const world = document.getElementById('world');
 
 const car = {
     x: window.innerWidth / 2,
@@ -28,13 +28,15 @@ const car = {
     rad: 1.5,
 
     draw: function() {
-        const x = this.x - box.offsetWidth / 2;
-        const y = this.y - box.offsetHeight / 2;
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
 
-        box.style.transform = `translate(${x}px, ${y}px) rotate(${this.rad}rad)`;
+        world.style.transform =
+            `translate(${cx}px, ${cy}px) rotate(${-this.rad}rad) translate(${-this.x}px, ${-this.y}px)`;
     }
 };
 car.draw();
+
 
 const max_speed = 500;
 const max_reverse = -30;
