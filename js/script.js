@@ -128,8 +128,6 @@ function update(time) {
 
     car.draw();
 
-
-    console.log(deltaTime);
     
     requestAnimationFrame(update);
 }
