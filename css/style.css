@@ -53,8 +53,6 @@
 }
 
 
-
-
 #track_menu_screen {
     position: fixed;
     top: 20%;
@@ -132,4 +130,16 @@
     border: none;
     background: none;
     cursor: pointer;
+}
+
+
+#box {
+    width: 35px;
+    height: 70px;
+}
+
+#australia_game {
+    position: fixed;
+    top: 0;
+    left: 0;
 }
