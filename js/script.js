@@ -36,18 +36,13 @@ const car = {
 };
 car.draw();
 
-const pixels_per_kmh = 5;
-const max_speed = 360;
+const max_speed = 500;
 const max_reverse = -30;
-const acceleration = 250;
+const acceleration = 300;
 const braking_reverse = 500;
-let engine_braking = 100;
-
+let engine_braking = 200;
 const steering = 2.3;
-
 let speed = 0;
-let steering_angle = 0;
-let acceleration_current = 0;
 
 const keys = {};
 
@@ -69,13 +64,13 @@ function update(time) {
         car.a = acceleration;
     } else if (keys['s']) {
         car.a = -braking_reverse;
-    } else if (car.v > 0) {
-        car.a = -engine_braking;
-    } else if (car.v < 0) {
-        car.a = +engine_braking;
-    } else {
+    } else if (car.v > 1 || car.v < -1) {
+    car.a = -Math.sign(car.v) * engine_braking;
+    } else if (car.v < 1 && car.v > -1) {
+        car.v = 0;
         car.a = 0;
     }
+    
 
 
     if (keys['a'] && car.v > 0) {
@@ -89,9 +84,11 @@ function update(time) {
     }
 
     car.v += car.a * deltaTime;
+    car.v = Math.max(Math.min(car.v, max_speed), max_reverse);
 
     car.x += Math.sin(car.rad) * car.v * deltaTime;
     car.y -= Math.cos(car.rad) * car.v * deltaTime;
+    
 
     car.draw();
 
