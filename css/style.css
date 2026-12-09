@@ -147,6 +147,7 @@
     position: fixed;
     inset: 0;
     overflow: hidden;
+    background: #222;
 }
 
 #world {
@@ -159,6 +160,7 @@
 
 #australia_game {
     display: block;
+    max-width: none;
 }
 
 #box {
