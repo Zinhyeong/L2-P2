@@ -23,7 +23,7 @@ const acceleration = 250;
 const braking_reverse = 300;
 let engine_braking = 100;
 
-const steering = 2;
+const steering = 4;
 
 let speed = 0;
 let steering_angle = 0;
