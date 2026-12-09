@@ -7,26 +7,50 @@
     <link rel="stylesheet" href="/css/home.css">
 </head>
 <body>
-    <div class="background">
+    <div id = "menu_background" class="background">
+
+                <div id="start_screen">
         <img class="logo" src="/assets/menu_img/logo.png" alt="Logo">
         <div class="menu">
 
-            <a href="/game/race.html">
+            <button class="menu_btn">
                 <img id="menu_start" class="menu-item"
                 src="/assets/menu_img/start_button.png" alt="start">
-            </a>
+            </button>
 
-            <a href="">
+            <button class="menu_btn">
                 <img id="menu_highscore" class="menu-item"
                 src="assets/menu_img/highscore_button.png" alt="highscore">
-            </a>
+            </button>
 
-            <a href="">
+            <button class="menu_btn">
                 <img id="menu_quit" class="menu-item"
                 src="assets/menu_img/quit_button.png" alt="settings">
-            </a>
+            </button>
+                </div>
         </div>
-    </div>
+</div>
+        <div id="track_menu_screen" hidden>
+            <img class="track-icon" src="/assets/menu_img/track.png">
+                <div class="track_selection">
+                    <img class="australia_track" src="assets/menu_img/Australia_track_selection.png">
+                    <button id="select_track_button">
+                      <img src="assets/menu_img/select_button.png">
+                    </button>
+                </div>
+        </div>
+    
+        <div id="car_menu_screen" hidden>
+            <img class="car-icon" src="/assets/menu_img/car.png">
+                <div class="car_selection">
+                    <img class="porsche" src="assets/Game_img/Porsche_nogt2.png">
+                    <button id="select_car_button">
+                        <img src="assets/menu_img/select_button.png">
+                    </button>
+                </div>
+        </div>
+
+    
     <script src="/js/home.js"></script>
 </body>
 </html>

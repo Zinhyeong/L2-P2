@@ -1,3 +1,4 @@
+
 .background {
     position: fixed;
     top: 0;
@@ -10,7 +11,20 @@
     background-size: 100% auto;
     background-position: top center;
     animation: road-scroll 1.5s linear infinite;
+
+    transition: filter 0.6s;
 }
+
+@keyframes road-scroll {
+    from {
+        background-position-y: 0;
+    }
+    to {
+        background-position-y: -56.31vw;
+    }
+}
+
+
 
 .logo {
     position: fixed;
@@ -28,16 +42,94 @@
     margin-top: 38vh;
 }
 
+.menu_btn{
+    background: none;
+    border: none;
+}
+
 .menu-item {
     width: 100%;
     height: 80px;
 }
 
-@keyframes road-scroll {
-    from {
-        background-position-y: 0;
-    }
-    to {
-        background-position-y: -56.31vw;
-    }
+
+
+
+#track_menu_screen {
+    position: fixed;
+    top: 20%;
+    left: calc(50% - 200px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+.track_selection {
+    display: flex;
+    flex-direction: column;
+
+    gap: 75px;
+}
+
+.australia_track {
+    width:350px;
+    height: auto;
+
+    border-radius: 40px;
+    outline: 5px solid rgba(255, 255, 255, 0.8);
+}
+
+.track-icon {
+    width: 400px;
+    height: 100%;
+}
+
+#select_track_button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+
+#car_menu_screen {
+    position: fixed;
+    top: 20%;
+    left: calc(50% - 200px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 150px;
+}
+
+
+.car-icon {
+    width: 400px;
+    height: auto;
+}
+
+.car_selection {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    gap: 50px;
+}
+
+.porsche {
+    width: 100px;
+    height: auto;
+}
+
+#select_car_button {
+    border: none;
+    background: none;
+    cursor: pointer;
 }
