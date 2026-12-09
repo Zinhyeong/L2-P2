@@ -30,19 +30,6 @@ quit.addEventListener('mouseleave', () => {
 });
 
 
-highscore.addEventListener('click', (event) => {
-    event.preventDefault();
-    window.location.href = "/game/highscore.html";
-});
-
-quit.addEventListener('click', (event) => {
-    event.preventDefault();
-    
-    if (confirm("Are you sure you want to quit?")) {
-        window.location.href = "/game/quit.html";
-    }
-});
-
 
 document.getElementById('menu_start').addEventListener('click', () => {
     document.getElementById('start_screen').hidden = true;
