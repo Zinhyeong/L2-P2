@@ -39,12 +39,23 @@ const box = {
         let camx = this.x;
         let camy = this.y;
 
-        
+        if (mapw && maph) {
+
+            this.x = Math.min(Math.max(this.x, 0), mapw);
+            this.y = Math.min(Math.max(this.y, 0), maph);
+
+            camx = Math.min(Math.max(this.x, vw / 2), mapw - vw / 2);
+            camy = Math.min(Math.max(this.y, vh / 2), maph - vh / 2);
+        }
+
+        const carScreenx = vw / 2 + (this.x - camx);
+        const carScreeny = vh / 2 + (this.y - camy);
+
         car.style.transform =
-            `translate(-50%, -50%) rotate(${this.rad}rad)`;
+            `translate(${carScreenx}px, ${carScreeny}px) rotate(${this.rad}rad)`;
 
         world.style.transform =
-            `translate(${cx}px, ${cy}px) translate(${-this.x}px, ${-this.y}px)`;
+            `translate(${vw / 2}px, ${vh / 2}px) translate(${-camx}px, ${-camy}px)`;
     }
 };
 box.draw();
