@@ -19,8 +19,9 @@ document.getElementById('select_car_button').addEventListener('click', () => {
 })
 
 const world = document.getElementById('world');
+const car = document.getElementById('box');
 
-const car = {
+const box = {
     x: window.innerWidth / 2,
     y: window.innerHeight / 2,
     a: 0,
@@ -31,19 +32,22 @@ const car = {
         const cx = window.innerWidth / 2;
         const cy = window.innerHeight / 2;
 
+        car.style.transform =
+            `translate(-50%, -50%) rotate(${this.rad}rad)`;
+
         world.style.transform =
-            `translate(${cx}px, ${cy}px) rotate(${-this.rad}rad) translate(${-this.x}px, ${-this.y}px)`;
+            `translate(${cx}px, ${cy}px) translate(${-this.x}px, ${-this.y}px)`;
     }
 };
-car.draw();
+box.draw();
 
 
-const max_speed = 5000;
-const max_reverse = -30;
+const max_speed = 900;
+const max_reverse = -300;
 const acceleration = 300;
-const braking_reverse = 500;
-let engine_braking = 200;
-const steering = 2;
+const braking_reverse = 700;
+let engine_braking = 300;
+const steering = 1.5;
 let speed = 0;
 
 const keys = {};
@@ -63,36 +67,36 @@ function update(time) {
     lastTime = time;
 
     if (keys['w']) {
-        car.a = acceleration;
+        box.a = acceleration;
     } else if (keys['s']) {
-        car.a = -braking_reverse;
-    } else if (car.v > 1 || car.v < -1) {
-    car.a = -Math.sign(car.v) * engine_braking;
-    } else if (car.v < 1 && car.v > -1) {
-        car.v = 0;
-        car.a = 0;
+        box.a = -braking_reverse;
+    } else if (box.v > 1 || box.v < -1) {
+    box.a = -Math.sign(box.v) * engine_braking;
+    } else if (box.v < 1 && box.v > -1) {
+        box.v = 0;
+        box.a = 0;
     }
     
 
 
-    if (keys['a'] && car.v > 0) {
-        car.rad -= steering * deltaTime;
-    } else if (keys['d'] && car.v > 0) {
-        car.rad += steering * deltaTime;
-    } else if (keys['a'] && car.v < 0) {
-        car.rad += steering * deltaTime;
-    } else if (keys['d'] && car.v < 0) {
-        car.rad -= steering * deltaTime;
+    if (keys['a'] && box.v > 0) {
+        box.rad -= steering * deltaTime;
+    } else if (keys['d'] && box.v > 0) {
+        box.rad += steering * deltaTime;
+    } else if (keys['a'] && box.v < 0) {
+        box.rad += steering * deltaTime;
+    } else if (keys['d'] && box.v < 0) {
+        box.rad -= steering * deltaTime;
     }
 
-    car.v += car.a * deltaTime;
-    car.v = Math.max(Math.min(car.v, max_speed), max_reverse);
+    box.v += box.a * deltaTime;
+    box.v = Math.max(Math.min(box.v, max_speed), max_reverse);
 
-    car.x += Math.sin(car.rad) * car.v * deltaTime;
-    car.y -= Math.cos(car.rad) * car.v * deltaTime;
+    box.x += Math.sin(box.rad) * box.v * deltaTime;
+    box.y -= Math.cos(box.rad) * box.v * deltaTime;
     
 
-    car.draw();
+    box.draw();
 
     
     requestAnimationFrame(update);

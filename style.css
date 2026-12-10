@@ -160,15 +160,15 @@
 
 #australia_game {
     display: block;
-    max-width: none;
+    width: 400%;
+    height: auto;
 }
 
 #box {
-    position: absolute;
-    top: 60%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 35px;
+    position: fixed;
+    top: 50vh;
+    left: 50vw;
+    transform-origin: center;
+    width: 15px;
     height: auto;
-    z-index: 1;
 }
