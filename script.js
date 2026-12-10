@@ -22,11 +22,11 @@ const world = document.getElementById('world');
 const car = document.getElementById('box');
 
 const box = {
-    x: window.innerWidth / 2,
-    y: window.innerHeight / 2,
+    x: 0,
+    y: 0,
     a: 0,
     v: 0,
-    rad: 1.5,
+    rad: 0,
 
     draw: function() {
         const cx = window.innerWidth / 2;
@@ -42,12 +42,12 @@ const box = {
 box.draw();
 
 
-const max_speed = 900;
-const max_reverse = -300;
-const acceleration = 300;
-const braking_reverse = 700;
-let engine_braking = 300;
-const steering = 1.5;
+const max_speed = 600;
+const max_reverse = -115;
+const acceleration = 200;
+const braking_reverse = 500;
+let engine_braking = 100;
+let steering = 2;
 let speed = 0;
 
 const keys = {};
@@ -88,6 +88,8 @@ function update(time) {
     } else if (keys['d'] && box.v < 0) {
         box.rad -= steering * deltaTime;
     }
+
+
 
     box.v += box.a * deltaTime;
     box.v = Math.max(Math.min(box.v, max_speed), max_reverse);
