@@ -18,6 +18,7 @@ document.getElementById('select_car_button').addEventListener('click', () => {
     document.getElementById('game').hidden = false;
 })
 
+const map = document.getElementById('australia_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
 
@@ -29,9 +30,16 @@ const box = {
     rad: 0,
 
     draw: function() {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
 
+        const mapw = map.offsetWidth;
+        const maph = map.offsetHeight;
+
+        let camx = this.x;
+        let camy = this.y;
+
+        
         car.style.transform =
             `translate(-50%, -50%) rotate(${this.rad}rad)`;
 
