@@ -1,0 +1,126 @@
+document.getElementById('menu_start').addEventListener('click', () => {
+    document.getElementById('start_screen').hidden = true;
+    document.getElementById('menu_background').style.filter = "brightness(15%)";
+
+    document.getElementById('track_menu_screen').hidden = false;
+});
+
+document.getElementById('select_track_button').addEventListener('click', () => {
+    document.getElementById('track_menu_screen').hidden = true;
+
+    document.getElementById('car_menu_screen').hidden = false;
+})
+
+document.getElementById('select_car_button').addEventListener('click', () => {
+    document.getElementById('car_menu_screen').hidden = true;
+    document.getElementById('menu_background').hidden = true;
+
+    document.getElementById('game').hidden = false;
+})
+
+const map = document.getElementById('australia_game');
+const world = document.getElementById('world');
+const car = document.getElementById('box');
+
+const box = {
+    x: 0,
+    y: 0,
+    a: 0,
+    v: 0,
+    rad: 0,
+
+    draw: function() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+
+        const mapw = map.offsetWidth;
+        const maph = map.offsetHeight;
+
+        let camx = this.x;
+        let camy = this.y;
+
+        if (mapw && maph) {
+
+            this.x = Math.min(Math.max(this.x, 0), mapw);
+            this.y = Math.min(Math.max(this.y, 0), maph);
+
+            camx = Math.min(Math.max(this.x, vw / 2), mapw - vw / 2);
+            camy = Math.min(Math.max(this.y, vh / 2), maph - vh / 2);
+        }
+
+        const carScreenx = vw / 2 + (this.x - camx);
+        const carScreeny = vh / 2 + (this.y - camy);
+
+        car.style.transform =
+            `translate(${carScreenx}px, ${carScreeny}px) rotate(${this.rad}rad)`;
+
+        world.style.transform =
+            `translate(${vw / 2}px, ${vh / 2}px) translate(${-camx}px, ${-camy}px)`;
+    }
+};
+box.draw();
+
+
+const max_speed = 400;
+const max_reverse = -115;
+const acceleration = 200;
+const braking_reverse = 500;
+let engine_braking = 100;
+let steering = 1;
+let speed = 0;
+
+const keys = {};
+
+window.addEventListener('keydown', (event) => {
+    keys[event.key.toLowerCase()] = true;
+});
+
+window.addEventListener('keyup', (event) => {
+    keys[event.key.toLowerCase()] = false;
+});
+
+let lastTime = 0;
+
+function update(time) {
+    const deltaTime = (time - lastTime) / 1000;
+    lastTime = time;
+
+    if (keys['w']) {
+        box.a = acceleration;
+    } else if (keys['s']) {
+        box.a = -braking_reverse;
+    } else if (box.v > 1 || box.v < -1) {
+    box.a = -Math.sign(box.v) * engine_braking;
+    } else if (box.v < 1 && box.v > -1) {
+        box.v = 0;
+        box.a = 0;
+    }
+    
+
+
+    if (keys['a'] && box.v > 0) {
+        box.rad -= steering * deltaTime;
+    } else if (keys['d'] && box.v > 0) {
+        box.rad += steering * deltaTime;
+    } else if (keys['a'] && box.v < 0) {
+        box.rad += steering * deltaTime;
+    } else if (keys['d'] && box.v < 0) {
+        box.rad -= steering * deltaTime;
+    }
+
+
+
+    box.v += box.a * deltaTime;
+    box.v = Math.max(Math.min(box.v, max_speed), max_reverse);
+
+    box.x += Math.sin(box.rad) * box.v * deltaTime;
+    box.y -= Math.cos(box.rad) * box.v * deltaTime;
+    
+
+    box.draw();
+
+    
+    requestAnimationFrame(update);
+}
+
+requestAnimationFrame(update);
