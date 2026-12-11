@@ -61,10 +61,10 @@ const box = {
 box.draw();
 
 
-const max_speed = 400;
+const max_speed = 800;
 const max_reverse = -115;
 const acceleration = 200;
-const braking_reverse = 500;
+const braking_reverse = 350;
 let engine_braking = 100;
 let steering = 1;
 let speed = 0;
