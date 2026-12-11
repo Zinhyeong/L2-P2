@@ -160,7 +160,7 @@
 
 #australia_game {
     display: block;
-    width: 200vw;
+    width: 650vw;
     height: auto;
 }
 
@@ -169,6 +169,6 @@
     top: 0;
     left: 0;
     transform-origin: center;
-    width: 25px;
+    width: 30px;
     height: auto;
 }
