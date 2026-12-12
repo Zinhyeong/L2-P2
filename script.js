@@ -18,7 +18,7 @@ document.getElementById('select_car_button').addEventListener('click', () => {
     document.getElementById('game').hidden = false;
 })
 
-const map = document.getElementById('australia_game');
+const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
 
@@ -61,11 +61,11 @@ const box = {
 box.draw();
 
 
-const max_speed = 400;
+const max_speed = 600;
 const max_reverse = -115;
-const acceleration = 200;
-const braking_reverse = 500;
-let engine_braking = 100;
+const acceleration = 220;
+const braking_reverse = 550;
+let engine_braking = 150;
 let steering = 1;
 let speed = 0;
 
@@ -87,11 +87,15 @@ function update(time) {
 
     if (keys['w']) {
         box.a = acceleration;
+        steering = 0.8;
     } else if (keys['s']) {
         box.a = -braking_reverse;
+        steering = 1;
     } else if (box.v > 1 || box.v < -1) {
-    box.a = -Math.sign(box.v) * engine_braking;
+        box.a = -Math.sign(box.v) * engine_braking;
+        steering = 1.7;
     } else if (box.v < 1 && box.v > -1) {
+        steering = 1;
         box.v = 0;
         box.a = 0;
     }
