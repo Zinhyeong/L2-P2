@@ -22,12 +22,13 @@ const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
 
+
 const box = {
-    x: 0,
-    y: 0,
+    x: 2000,
+    y: 1850,
     a: 0,
     v: 0,
-    rad: 0,
+    rad: 4.75,
 
     draw: function() {
         const vw = window.innerWidth;
