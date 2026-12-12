@@ -164,6 +164,12 @@
     height: auto;
 }
 
+#bahrain_mask {
+    display: none;
+    width: 250vw;
+    height: auto;
+}
+
 #box {
     position: fixed;
     top: 0;
