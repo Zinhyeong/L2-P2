@@ -30,7 +30,13 @@ function buildmask(){
     canvas.width = maskBahrain.naturalWidth;
     canvas.height = maskBahrain.naturalHeight;
 
-    
+    const ctx = canvas.getContext('2d');
+
+    ctx.drawImage(maskBahrain, 0, 0);
+    maskData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+    if (maskBahrain.complete) buildMask();
+    else maskBahrain.addEventListener('load', buildMask);
 
 
 }
