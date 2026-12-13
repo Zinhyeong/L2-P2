@@ -21,7 +21,19 @@ document.getElementById('select_car_button').addEventListener('click', () => {
 const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
+const maskBahrain = document.getElementById('bahrain_mask');
+const maskBahrainData = null;
 
+function buildmask(){
+    const canvas = document.createElement('canvas');
+    
+    canvas.width = maskBahrain.naturalWidth;
+    canvas.height = maskBahrain.naturalHeight;
+
+    
+
+
+}
 
 const box = {
     x: 2000,
