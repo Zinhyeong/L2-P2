@@ -22,23 +22,31 @@ const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
 const maskBahrain = document.getElementById('bahrain_mask');
-const maskBahrainData = null;
+let maskBahrainData = null;
 
-function buildmask(){
+function buildMask() {
     const canvas = document.createElement('canvas');
-    
     canvas.width = maskBahrain.naturalWidth;
     canvas.height = maskBahrain.naturalHeight;
 
     const ctx = canvas.getContext('2d');
-
     ctx.drawImage(maskBahrain, 0, 0);
-    maskData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    maskBahrainData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+}
 
-    if (maskBahrain.complete) buildMask();
-    else maskBahrain.addEventListener('load', buildMask);
+if (maskBahrain.complete) buildMask();
+else maskBahrain.addEventListener('load', buildMask);
 
+function onBahrainMask(x, y) {
+    if (!maskBahrainData || !map.offsetWidth) return true;
 
+    const px = Math.floor(x * maskBahrainData.width / map.offsetWidth);
+    const py = Math.floor(y * maskBahrainData.height / map.offsetHeight);
+
+    if (px < 0 || py < 0 || px >= maskBahrainData.width || py >= maskBahrainData.height) return false;
+    
+
+    return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 128;
 }
 
 const box = {
@@ -136,13 +144,17 @@ function update(time) {
     box.v += box.a * deltaTime;
     box.v = Math.max(Math.min(box.v, max_speed), max_reverse);
 
-    box.x += Math.sin(box.rad) * box.v * deltaTime;
-    box.y -= Math.cos(box.rad) * box.v * deltaTime;
-    
+    const nextX = box.x + Math.sin(box.rad) * box.v * deltaTime;
+    const nextY = box.y - Math.cos(box.rad) * box.v * deltaTime;
+
+    let wall = false;
+
+    if (onBahrainMask(nextX, box.y)) box.x = nextX; else wall = true;
+    if (onBahrainMask(box.x, nextY)) box.y = nextY; else wall = true;
+    if (wall) box.v = 250;
 
     box.draw();
 
-    
     requestAnimationFrame(update);
 }
 
