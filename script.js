@@ -3,7 +3,7 @@ document.getElementById('menu_start').addEventListener('click', () => {
     document.getElementById('menu_background').style.filter = "brightness(15%)";
 
     document.getElementById('track_menu_screen').hidden = false;
-});
+})
 
 document.getElementById('select_track_button').addEventListener('click', () => {
     document.getElementById('track_menu_screen').hidden = true;
@@ -18,10 +18,43 @@ document.getElementById('select_car_button').addEventListener('click', () => {
     document.getElementById('game').hidden = false;
 })
 
+document.getElementById('menu_highscore').addEventListener('click', () => {
+    document.getElementById('start_screen').hidden = true;
+    document.getElementById('menu_background').style.filter = "brightness(100%)";
+
+    document.getElementById('highscore_screen').hidden = false;
+})
+
 const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
 const car = document.getElementById('box');
+const maskBahrain = document.getElementById('bahrain_mask');
+let maskBahrainData = null;
 
+function buildMask() {
+    const canvas = document.createElement('canvas');
+    canvas.width = maskBahrain.naturalWidth;
+    canvas.height = maskBahrain.naturalHeight;
+
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(maskBahrain, 0, 0);
+    maskBahrainData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+}
+
+if (maskBahrain.complete) buildMask();
+else maskBahrain.addEventListener('load', buildMask);
+
+function onBahrainMask(x, y) {
+    if (!maskBahrainData || !map.offsetWidth) return true;
+
+    const px = Math.floor(x * maskBahrainData.width / map.offsetWidth);
+    const py = Math.floor(y * maskBahrainData.height / map.offsetHeight);
+
+    if (px < 0 || py < 0 || px >= maskBahrainData.width || py >= maskBahrainData.height) return false;
+    
+
+    return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 128;
+}
 
 const box = {
     x: 2000,
@@ -118,13 +151,17 @@ function update(time) {
     box.v += box.a * deltaTime;
     box.v = Math.max(Math.min(box.v, max_speed), max_reverse);
 
-    box.x += Math.sin(box.rad) * box.v * deltaTime;
-    box.y -= Math.cos(box.rad) * box.v * deltaTime;
-    
+    const nextX = box.x + Math.sin(box.rad) * box.v * deltaTime;
+    const nextY = box.y - Math.cos(box.rad) * box.v * deltaTime;
+
+    let wall = false;
+
+    if (onBahrainMask(nextX, box.y)) box.x = nextX; else wall = true;
+    if (onBahrainMask(box.x, nextY)) box.y = nextY; else wall = true;
+    if (wall) box.v = 250;
 
     box.draw();
 
-    
     requestAnimationFrame(update);
 }
 
