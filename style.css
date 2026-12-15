@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 .background {
     position: fixed;
@@ -142,6 +143,46 @@
     cursor: pointer;
 }
 
+
+.scoreboard {
+    display: flex;
+    position: fixed;
+    top: 35%;
+    left: 50%;
+    transform: translateX(-50%);
+    
+    font-family: 'Press Start 2P', monospace;
+    color: #fff;
+    text-align: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.scoreboard p {
+    font-size: 16px;
+    margin: 0;
+}
+
+#highscore_screen span {
+    color: #ffd84a;
+}
+
+.highscore_board_img {
+    width: 600px;
+    height: auto;
+}
+
+.scores {
+    position: fixed;
+    top: 46%;
+    left: 20%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: self-start;
+    gap: 75px;
+}
 
 #game {
     position: fixed;

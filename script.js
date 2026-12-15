@@ -3,7 +3,7 @@ document.getElementById('menu_start').addEventListener('click', () => {
     document.getElementById('menu_background').style.filter = "brightness(15%)";
 
     document.getElementById('track_menu_screen').hidden = false;
-});
+})
 
 document.getElementById('select_track_button').addEventListener('click', () => {
     document.getElementById('track_menu_screen').hidden = true;
@@ -16,6 +16,13 @@ document.getElementById('select_car_button').addEventListener('click', () => {
     document.getElementById('menu_background').hidden = true;
 
     document.getElementById('game').hidden = false;
+})
+
+document.getElementById('menu_highscore').addEventListener('click', () => {
+    document.getElementById('start_screen').hidden = true;
+    document.getElementById('menu_background').style.filter = "brightness(100%)";
+
+    document.getElementById('highscore_screen').hidden = false;
 })
 
 const map = document.getElementById('bahrain_game');
