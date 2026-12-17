@@ -73,7 +73,7 @@ function buildMask() {
     maskBahrainData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-if (maskBahrain.complete) buildMask();
+if (maskBahrain.done) buildMask();
 else maskBahrain.addEventListener('load', buildMask);
 
 function onBahrainMask(x, y) {
@@ -84,7 +84,7 @@ function onBahrainMask(x, y) {
 
     if (px < 0 || py < 0 || px >= maskBahrainData.width || py >= maskBahrainData.height) return false;
     
-    return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 128;
+    return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 120;
 }
 
 const box = {
@@ -189,7 +189,7 @@ function update(time) {
 
     if (onBahrainMask(nextX, box.y)) box.x = nextX; else wall = true;
     if (onBahrainMask(box.x, nextY)) box.y = nextY; else wall = true;
-    if (wall) box.v = 250;
+    if (wall) box.v = 300;
 
     box.draw();
 
