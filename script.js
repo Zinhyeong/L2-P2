@@ -83,7 +83,6 @@ function onBahrainMask(x, y) {
 
     if (px < 0 || py < 0 || px >= maskBahrainData.width || py >= maskBahrainData.height) return false;
     
-
     return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 128;
 }
 
