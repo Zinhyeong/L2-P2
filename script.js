@@ -30,6 +30,7 @@ selectCarButton.addEventListener('click', () => {
     menuBackground.hidden = true;
 
     game.hidden = false;
+    startlight();
 });
 
 menuHighscore.addEventListener('click', () => {
@@ -174,6 +175,8 @@ let lastTime = 0;
 function update(time) {
     const deltaTime = (time - lastTime) / 1000;
     lastTime = time;
+
+    
 
     if (keys['w']) {
         box.a = acceleration;
