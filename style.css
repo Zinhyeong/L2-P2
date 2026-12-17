@@ -26,6 +26,24 @@
 }
 
 
+.backbutton {
+    position: fixed;
+    top: 10%;
+    left: 5%;
+
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+#backbutton {
+    width: 150px;
+    height: auto;
+}
+
+#backbutton:hover {
+    content: url(assets/Game_img/back_button_inverted.png);
+}
 
 .logo {
     position: fixed;
@@ -208,6 +226,17 @@
 #bahrain_mask {
     display: none;
     width: 250vw;
+    height: auto;
+}
+
+#red,
+#yellow,
+#green {
+    position: fixed;
+    top: 20%;
+    left: calc(50% - 50px);
+
+    width: 100px;
     height: auto;
 }
 

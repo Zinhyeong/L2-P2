@@ -1,29 +1,60 @@
-document.getElementById('menu_start').addEventListener('click', () => {
-    document.getElementById('start_screen').hidden = true;
-    document.getElementById('menu_background').style.filter = "brightness(15%)";
+const menuBackground = document.getElementById('menu_background');
+const startScreen = document.getElementById('start_screen');
+const trackMenuScreen = document.getElementById('track_menu_screen');
+const carMenuScreen = document.getElementById('car_menu_screen');
+const highscoreScreen = document.getElementById('highscore_screen');
+const game = document.getElementById('game');
 
-    document.getElementById('track_menu_screen').hidden = false;
-})
+const backButton = document.getElementById('backbutton');
+const menuStart = document.getElementById('menu_start');
+const menuHighscore = document.getElementById('menu_highscore');
+const selectTrackButton = document.getElementById('select_track_button');
+const selectCarButton = document.getElementById('select_car_button');
 
-document.getElementById('select_track_button').addEventListener('click', () => {
-    document.getElementById('track_menu_screen').hidden = true;
+menuStart.addEventListener('click', () => {
+    startScreen.hidden = true;
+    menuBackground.style.filter = "brightness(15%)";
 
-    document.getElementById('car_menu_screen').hidden = false;
-})
+    trackMenuScreen.hidden = false;
+    backButton.hidden = false;
+});
 
-document.getElementById('select_car_button').addEventListener('click', () => {
-    document.getElementById('car_menu_screen').hidden = true;
-    document.getElementById('menu_background').hidden = true;
+selectTrackButton.addEventListener('click', () => {
+    trackMenuScreen.hidden = true;
 
-    document.getElementById('game').hidden = false;
-})
+    carMenuScreen.hidden = false;
+});
 
-document.getElementById('menu_highscore').addEventListener('click', () => {
-    document.getElementById('start_screen').hidden = true;
-    document.getElementById('menu_background').style.filter = "brightness(100%)";
+selectCarButton.addEventListener('click', () => {
+    carMenuScreen.hidden = true;
+    menuBackground.hidden = true;
 
-    document.getElementById('highscore_screen').hidden = false;
-})
+    game.hidden = false;
+});
+
+menuHighscore.addEventListener('click', () => {
+    startScreen.hidden = true;
+    menuBackground.style.filter = "brightness(100%)";
+
+    highscoreScreen.hidden = false;
+    backButton.hidden = false;
+});
+
+backButton.addEventListener('click', () => {
+    if (!trackMenuScreen.hidden) {
+        backButton.hidden = true;
+        trackMenuScreen.hidden = true;
+        startScreen.hidden = false;
+        menuBackground.style.filter = "brightness(100%)";
+    } else if (!carMenuScreen.hidden) {
+        trackMenuScreen.hidden = false;
+        carMenuScreen.hidden = true;
+    } else if (!highscoreScreen.hidden) {
+        highscoreScreen.hidden = true;
+        startScreen.hidden = false;
+        backButton.hidden = true;
+    }
+});
 
 const map = document.getElementById('bahrain_game');
 const world = document.getElementById('world');
@@ -52,7 +83,6 @@ function onBahrainMask(x, y) {
 
     if (px < 0 || py < 0 || px >= maskBahrainData.width || py >= maskBahrainData.height) return false;
     
-
     return maskBahrainData.data[(py * maskBahrainData.width + px) * 4 + 3] > 128;
 }
 
