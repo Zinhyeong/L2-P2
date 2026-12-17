@@ -130,6 +130,26 @@ const yellow = document.getElementById('yellow');
 const green = document.getElementById('green');
 let start = false;
 
+function startlight() {
+    start = false;
+    box.v = 0;
+
+    red.hidden = false;
+    yellow.hidden = true;
+    green.hidden = true;
+
+    setTimeout(() => {
+        red.hidden = true;
+        yellow.hidden = false;
+        
+        setTimeout(() => {
+            yellow.hidden = true;
+            green.hidden = false;
+            
+        }, 2000);
+    }, 3000);
+}
+
 
 const max_speed = 600;
 const max_reverse = -115;
