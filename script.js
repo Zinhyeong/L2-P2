@@ -74,7 +74,7 @@ function buildMask() {
     maskBahrainData = ctx.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-if (maskBahrain.done) buildMask();
+if (maskBahrain.complete) buildMask();
 else maskBahrain.addEventListener('load', buildMask);
 
 function onBahrainMask(x, y) {
@@ -146,7 +146,7 @@ function startlight() {
         setTimeout(() => {
             yellow.hidden = true;
             green.hidden = false;
-            
+            start = true;
         }, 2000);
     }, 3000);
 }
@@ -176,12 +176,12 @@ function update(time) {
     const deltaTime = (time - lastTime) / 1000;
     lastTime = time;
 
+    const input = start ? keys: {};
 
-
-    if (keys['w']) {
+    if (input['w']) {
         box.a = acceleration;
         steering = 0.8;
-    } else if (keys['s']) {
+    } else if (input['s']) {
         box.a = -braking_reverse;
         steering = 1;
     } else if (box.v > 1 || box.v < -1) {
@@ -195,13 +195,13 @@ function update(time) {
     
 
 
-    if (keys['a'] && box.v > 0) {
+    if (input['a'] && box.v > 0) {
         box.rad -= steering * deltaTime;
-    } else if (keys['d'] && box.v > 0) {
+    } else if (input['d'] && box.v > 0) {
         box.rad += steering * deltaTime;
-    } else if (keys['a'] && box.v < 0) {
+    } else if (input['a'] && box.v < 0) {
         box.rad += steering * deltaTime;
-    } else if (keys['d'] && box.v < 0) {
+    } else if (input['d'] && box.v < 0) {
         box.rad -= steering * deltaTime;
     }
 
@@ -217,7 +217,7 @@ function update(time) {
 
     if (onBahrainMask(nextX, box.y)) box.x = nextX; else wall = true;
     if (onBahrainMask(box.x, nextY)) box.y = nextY; else wall = true;
-    if (wall) box.v = 300;
+    if (wall) box.v *= 0.75;
 
     if (start && !green.hidden && box.v > 50) {
         green.hidden = true;
