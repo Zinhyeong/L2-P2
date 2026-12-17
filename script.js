@@ -176,7 +176,7 @@ function update(time) {
     const deltaTime = (time - lastTime) / 1000;
     lastTime = time;
 
-    
+
 
     if (keys['w']) {
         box.a = acceleration;
@@ -218,6 +218,10 @@ function update(time) {
     if (onBahrainMask(nextX, box.y)) box.x = nextX; else wall = true;
     if (onBahrainMask(box.x, nextY)) box.y = nextY; else wall = true;
     if (wall) box.v = 300;
+
+    if (start && !green.hidden && box.v > 50) {
+        green.hidden = true;
+    }
 
     box.draw();
 
