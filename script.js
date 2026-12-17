@@ -125,6 +125,11 @@ const box = {
 };
 box.draw();
 
+const red = document.getElementById('red');
+const yellow = document.getElementById('yellow');
+const green = document.getElementById('green');
+let start = false;
+
 
 const max_speed = 600;
 const max_reverse = -115;
