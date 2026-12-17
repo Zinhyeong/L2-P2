@@ -229,6 +229,17 @@
     height: auto;
 }
 
+#red,
+#yellow,
+#green {
+    position: fixed;
+    top: 20%;
+    left: calc(50% - 50px);
+
+    width: 100px;
+    height: auto;
+}
+
 #box {
     position: fixed;
     top: 0;
